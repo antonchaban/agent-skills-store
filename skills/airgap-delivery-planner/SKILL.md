@@ -205,3 +205,39 @@ Notes: <anything unusual observed>
 - **Log every delivered artifact** to the session memory bank
 - If transfer method is unknown → **ask, never guess**
 - If target disk space is uncertain → check with `df -h` before transferring
+
+---
+
+## Session Startup — Read Memory Bank First
+
+Before proposing any delivery plan, read in order:
+
+1. `.cline/memory-bank.md` — known VMs, previous delivery outcomes, transfer methods used
+2. `.cline/activecontext.md` — what is being delivered and why
+3. `.cline/progress.md` — which delivery steps are already done
+4. Latest `.cline/ssh-sessions/session_*.md` — what commands confirmed the artifact state
+
+Extract from these files:
+- What artifact(s) are being delivered (type, version, path)
+- Target VM and transfer method used previously
+- Whether a previous delivery attempt was partial (resume vs fresh start)
+- Any checksum files already generated
+
+Only ask the user to fill gaps that genuinely cannot be inferred.
+
+## Memory Bank Writes
+
+After each delivery step, append to the active session log:
+```
+[DELIVERY HH:MM] Step N: <action> → <result> (checksum: <sha256 if applicable>)
+```
+
+At delivery completion, append to `memory-bank.md`:
+```
+## <date> — Delivery: <artifact> to <target>
+- Artifact: <name and version>
+- Method: <scp/sftp/usb>
+- Checksum: <sha256>
+- Outcome: success / partial / failed
+- Session log: .cline/ssh-sessions/<file>
+```

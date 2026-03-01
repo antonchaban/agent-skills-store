@@ -24,15 +24,15 @@ Before auditing, confirm:
 1. **Target VM(s)** — from memory bank or ask user
 2. **OS / distro** — detected automatically via `cat /etc/os-release`
 3. **Audit scope** — choose one or more:
-   - All installed packages
-   - Specific package list (user-provided)
-   - Running services only
-   - Ansible-managed packages only (from playbook vars)
+    - All installed packages
+    - Specific package list (user-provided)
+    - Running services only
+    - Ansible-managed packages only (from playbook vars)
 4. **Baseline source** — choose one:
-   - Inline baseline (user pastes expected versions)
-   - File on VM (`/etc/compliance/baseline.txt` or similar)
-   - Ansible inventory vars (look for `required_packages` vars)
-   - No baseline — just produce inventory for review
+    - Inline baseline (user pastes expected versions)
+    - File on VM (`/etc/compliance/baseline.txt` or similar)
+    - Ansible inventory vars (look for `required_packages` vars)
+    - No baseline — just produce inventory for review
 
 ---
 
@@ -185,3 +185,31 @@ SUID binaries: <none / list>
 - All findings go to the report — do not bury them in conversation
 - If baseline file is missing → still produce a full inventory, flag "no baseline to compare against"
 - Pass log analysis of audit tool output to **log-analyzer skill** if verbose output is large
+
+---
+
+## Session Startup — Read Memory Bank First
+
+Before auditing, read:
+
+1. `.cline/memory-bank.md` — when last audit ran, its outcome, baseline file location
+2. `.cline/activecontext.md` — which VM or compliance scope is being checked now
+3. `.cline/progress.md` — if this is a multi-VM audit, which hosts are already done
+
+Extract:
+- Target VM(s) for this audit
+- Baseline file path (often noted in memory bank after first setup)
+- Previous audit date and findings (to compare delta)
+- Any packages flagged in prior sessions
+
+## Memory Bank Writes
+
+After each audit, append to `memory-bank.md`:
+```
+## <date> — Audit: <hostname>
+- OS: <distro + version>
+- Baseline: <path used>
+- Result: ✅ <N> compliant / ❌ <N> outdated / ❌ <N> missing
+- Notable findings: <key issues>
+- Full report: .cline/ssh-sessions/<session-file>.md
+```

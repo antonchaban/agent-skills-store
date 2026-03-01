@@ -171,3 +171,30 @@ Symptom: <what the user reported>
 - **Never run** `iptables -F`, `ufw disable`, or any flush/disable command
 - If fix requires changes → describe the change, show the exact command, ask for approval
 - Pass any service log analysis to the **log-analyzer skill**
+
+---
+
+## Session Startup — Read Memory Bank First
+
+Before running any diagnostic commands, read:
+
+1. `.cline/memory-bank.md` — known topology, previously resolved issues, VM IPs
+2. `.cline/activecontext.md` — what connectivity problem is being investigated
+3. Latest `.cline/ssh-sessions/session_*.md` — what was already checked this session
+
+Extract:
+- Source and target hosts (may already be known from previous sessions)
+- Previously confirmed working layers (skip re-checking them)
+- Prior resolution attempts and outcomes
+- Any known network quirks noted in memory bank (MTU issues, split DNS, etc.)
+
+## Memory Bank Writes
+
+After diagnosis, append to `memory-bank.md`:
+```
+## <date> — Network: <symptom> on <host>
+- Source: <host>, Target: <host>:<port>
+- Root cause: <finding>
+- Resolution: <fix applied or recommended>
+- Layers confirmed working: L2 ✅ / L3-DNS ✅ / L3-routing ❌ / L4 ❓
+```

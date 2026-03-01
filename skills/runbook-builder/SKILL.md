@@ -179,3 +179,34 @@ Offer to also:
 - **Never invent steps** that weren't in the memory bank
 - **Flag any gaps** — if a step seems incomplete (command ran but output wasn't captured), note it explicitly
 - Keep commands **copy-pasteable** — no pseudo-syntax, no placeholders unless marked with `<angle brackets>`
+
+---
+
+## Session Startup — Primary Input Sources
+
+Runbook builder reads MORE context than other skills because it needs the full picture:
+
+1. `.cline/memory-bank.md` — environment facts for Prerequisites section
+2. `.cline/activecontext.md` — task title and purpose for runbook header
+3. `.cline/progress.md` — step structure to scaffold runbook sections
+4. **All** `.cline/ssh-sessions/session_*.md` files relevant to this task — primary source of commands
+
+When multiple session files exist for the same task (multi-session work), merge them
+chronologically into a single runbook — de-duplicate repeated commands, note which
+session each phase came from.
+
+## Memory Bank Writes
+
+After generating a runbook, append to `memory-bank.md`:
+```
+## <date> — Runbook generated: <title>
+- Covers: <task summary>
+- Sessions included: <list of session log files>
+- Output file: <runbook filename>
+- Steps documented: <count>
+```
+
+Save the runbook itself to:
+```
+.cline/runbooks/runbook_<workflow>_<target>_<YYYYMMDD>.md
+```
